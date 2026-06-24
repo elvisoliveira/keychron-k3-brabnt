@@ -49,8 +49,10 @@ fi
 
 # 4) Drop our keymap into the tree and build.
 ln -sfn "$DIR/keymap" "$QMK/keyboards/$KB/keymaps/$KM"
+# ALLOW_WARNINGS=yes: the pinned tree's wireless driver trips -Werror on newer
+# GCC (e.g. unused-but-set 'checksum' in lkbt51.c); don't fail the build on it.
 echo ">> building $KB:$KM"
-( cd "$QMK" && PATH="$VENV/bin:$PATH" make "$KB:$KM" QMK_BIN=qmk )
+( cd "$QMK" && PATH="$VENV/bin:$PATH" make "$KB:$KM" QMK_BIN=qmk ALLOW_WARNINGS=yes )
 
 echo
 echo "built: $QMK/.build/keychron_k3_version_3_ansi_white_brabnt.bin"
